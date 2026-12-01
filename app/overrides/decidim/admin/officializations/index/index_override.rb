@@ -7,7 +7,7 @@
 # queste autorizzazioni
 Deface::Override.new(virtual_path: "decidim/admin/officializations/index",
                      name: "add-badge-spid",
-                     insert_before: 'div.card-section tbody tr td erb[loud]:contains("translated_attribute(user.officialized_as)")') do
+                     insert_before: 'table.table-list tbody tr td erb[loud]:contains("translated_attribute(user.officialized_as)")') do
 '
   <%= user.must_log_with_spid? ? spid_icon : "" %>
   <%= user.must_log_with_cie? ? cie_icon : "" %>
