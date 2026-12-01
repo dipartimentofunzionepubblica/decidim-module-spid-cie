@@ -176,7 +176,7 @@ module Decidim
           return if user_identifier.blank?
 
           @person_identifier_digest ||= Digest::MD5.hexdigest(
-            "#{tenant.name.upcase}:#{user_identifier}:#{Rails.application.secrets.secret_key_base}"
+            "#{tenant.name.upcase}:#{user_identifier}:#{Rails.application.secret_key_base}"
           )
         end
       end

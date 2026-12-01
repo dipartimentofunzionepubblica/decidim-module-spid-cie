@@ -27,25 +27,21 @@ module Decidim
         end
 
         def copy_locale
-          copy_file "../../../../../config/idp_list.yml", "config/idp_list.yml" unless File.exists?(Rails.root.join("config/idp_list.yml"))
+          copy_file "../../../../../config/idp_list.yml", "config/idp_list.yml" unless File.exist?(Rails.root.join("config/idp_list.yml"))
         end
 
         def enable_authentication
-          secrets_path = Rails.application.root.join("config", "secrets.yml")
-          secrets = YAML.safe_load(ERB.new(File.read(secrets_path)).result, [], [], true)
+          source = <<~RUBY
+            # frozen_string_literal: true
 
-          if secrets.dig("default", "omniauth", "spid")
-            say_status :identical, "config/secrets.yml", :blue
-          else
-            mod = SecretsModifier.new(secrets_path, tenant_name, :spid)
-            final = mod.modify
+            Decidim.omniauth_providers[:spid] ||= {
+              enabled: false,
+              tenant_name: #{tenant_name.inspect},
+              button_size: "l"
+            }
+          RUBY
 
-            target_path = Rails.application.root.join("config", "secrets.yml")
-            File.open(target_path, "w") { |f| f.puts final }
-
-            say_status :insert, "config/secrets.yml", :green
-          end
-          say_status :skip, "Ricorda di modificare config/secrets.yml omniauth se le configurazioni di :default non sono incluse", :yellow
+          create_file "config/initializers/omniauth_spid.rb", source, skip: true
         end
 
         def locales

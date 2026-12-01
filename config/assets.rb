@@ -11,13 +11,13 @@ base_path = File.expand_path("..", __dir__)
 # in your JavaScript entrypoints (or other JavaScript files within Decidim)
 # using `import "src/decidim/foo"` after you have registered the additional path
 # as follows.
-Decidim::Webpacker.register_path("#{base_path}/app/packs")
+Decidim::Shakapacker.register_path("#{base_path}/app/packs")
 
 # Register the entrypoints for your module. These entrypoints can be included
 # within your application using `javascript_pack_tag` and if you include any
 # SCSS files within the entrypoints, they become available for inclusion using
 # `stylesheet_pack_tag`.
-Decidim::Webpacker.register_entrypoints(
+Decidim::Shakapacker.register_entrypoints(
   decidim_spid: "#{base_path}/app/packs/entrypoints/decidim_spid.js",
   decidim_cie: "#{base_path}/app/packs/entrypoints/decidim_cie.js",
 )
@@ -25,10 +25,10 @@ Decidim::Webpacker.register_entrypoints(
 # If you want to import some extra SCSS files in the Decidim main SCSS file
 # without adding any extra stylesheet inclusion tags, you can use the following
 # # method to register the stylesheet import for the main application.
-Decidim::Webpacker.register_stylesheet_import("stylesheets/decidim/spid/spid")
-Decidim::Webpacker.register_stylesheet_import("stylesheets/decidim/cie/cie")
+Decidim::Shakapacker.register_stylesheet_import("stylesheets/decidim/spid/spid")
+Decidim::Shakapacker.register_stylesheet_import("stylesheets/decidim/cie/cie")
 #
 # # If you want to do the same but include the SCSS file for the admin panel's
 # # main SCSS file, you can use the following method.
-Decidim::Webpacker.register_stylesheet_import("stylesheets/decidim/spid/admin/application", group: :admin)
-Decidim::Webpacker.register_stylesheet_import("stylesheets/decidim/cie/admin/application", group: :admin)
+Decidim::Shakapacker.register_stylesheet_import("stylesheets/decidim/spid/admin/application", group: :admin)
+Decidim::Shakapacker.register_stylesheet_import("stylesheets/decidim/cie/admin/application", group: :admin)
