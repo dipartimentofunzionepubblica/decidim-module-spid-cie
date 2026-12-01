@@ -199,10 +199,17 @@ module Decidim
       end
 
       def check_authn_context_class_ref
-        ref = extract_value('/p:Response/a:Assertion/a:AuthnStatement/a:AuthnContext/a:AuthnContextClassRef').get_text().to_s rescue nil
-        auth, level = ref[0..-2], ref[-1] if ref
+        contexts = %w[
+          https://www.spid.gov.it/SpidL1
+          https://www.spid.gov.it/SpidL2
+          https://www.spid.gov.it/SpidL3
+        ]
 
-        return true if (ref.present? && level.present? && settings.authn_context && settings.authn_context.match(auth) && level.to_i >= settings.try(:spid_level) || settings.try(:cie_level) rescue false)
+        node = extract_value('/p:Response/a:Assertion/a:AuthnStatement/a:AuthnContext/a:AuthnContextClassRef')
+        received = contexts.index(node&.get_text&.to_s)
+        required = contexts.index(settings.authn_context)
+
+        return true if required && received && received >= required
 
         append_error("Assertion AuthContextClassRef non sufficiente")
         false
