@@ -33,10 +33,8 @@ module Decidim
         end
       end
 
-      initializer "decidim_spid.view_helpers" do
-        ActiveSupport.on_load(:action_controller_base) do
-          helper Decidim::Spid::Admin::ApplicationHelper
-        end
+      config.to_prepare do
+        Decidim::Admin::ApplicationController.helper Decidim::Spid::Admin::ApplicationHelper
       end
 
       def load_seed

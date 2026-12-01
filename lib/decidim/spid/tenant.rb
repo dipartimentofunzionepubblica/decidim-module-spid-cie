@@ -203,19 +203,19 @@ module Decidim
       end
 
       def certificate
-        return File.read(certificate_path) if certificate_path && File.exists?(Rails.root.join(certificate_path))
+        return File.read(certificate_path) if certificate_path && File.exist?(Rails.root.join(certificate_path))
 
         config.certificate_path
       end
 
       def private_key
-        return File.read(private_key_path) if private_key_path && File.exists?(Rails.root.join(private_key_path))
+        return File.read(private_key_path) if private_key_path && File.exist?(Rails.root.join(private_key_path))
 
         config.private_key_path
       end
 
       def new_certificate
-        return File.read(new_certificate_path) if new_certificate_path && File.exists?(Rails.root.join(new_certificate_path))
+        return File.read(new_certificate_path) if new_certificate_path && File.exist?(Rails.root.join(new_certificate_path))
 
         config.new_certificate_path
       end

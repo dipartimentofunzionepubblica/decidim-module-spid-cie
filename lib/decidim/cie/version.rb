@@ -13,7 +13,7 @@ module Decidim
     end
 
     def self.decidim_version
-      "0.27.0"
+      "0.32.2"
     end
   end
 end
